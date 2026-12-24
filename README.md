@@ -1,4 +1,4 @@
-# Robot Cell Stack
+# Robot Arm Pick and Place with AI, PLC and ROS
 
 A simulated pick-and-place cell: PLC logic, industrial protocols, ROS 2, gripper firmware and learned robot policies. Task: "put the cube in the bin".
 
