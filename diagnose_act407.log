@@ -1,0 +1,49 @@
+/home/iansony/Projects/robot-cell-stack/.venv/lib/python3.12/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 5.5.4. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+WARNING:root:No accelerated backend detected. Using default cpu, this will be slow.
+WARNING:lerobot.configs.policies:Device 'cuda' is not available. Switching to 'cpu'.
+Loading weights from local directory
+seed 0: success (cube 1.8 cm away at grip)
+seed 1: success (cube 1.6 cm away at grip)
+seed 2: lifted the cube, not into the bin (cube 1.7 cm away at grip)
+seed 3: lifted the cube, not into the bin (cube 2.2 cm away at grip)
+seed 4: success (cube 1.3 cm away at grip)
+seed 5: success (cube 1.3 cm away at grip)
+seed 6: success (cube 1.1 cm away at grip)
+seed 7: success (cube 2.2 cm away at grip)
+seed 8: success (cube 1.9 cm away at grip)
+seed 9: at the cube, missed the grip (cube 2.3 cm away at grip)
+seed 10: success (cube 1.2 cm away at grip)
+seed 11: lifted the cube, not into the bin (cube 2.0 cm away at grip)
+seed 12: lifted the cube, not into the bin (cube 1.7 cm away at grip)
+seed 13: success (cube 1.5 cm away at grip)
+seed 14: success (cube 1.5 cm away at grip)
+seed 15: at the cube, missed the grip (cube 3.3 cm away at grip)
+seed 16: success (cube 1.2 cm away at grip)
+seed 17: success (cube 0.9 cm away at grip)
+seed 18: success (cube 1.7 cm away at grip)
+seed 19: at the cube, missed the grip (cube 3.9 cm away at grip)
+== TRAINED positions: success: 13 | lifted the cube, not into the bin: 4 | at the cube, missed the grip: 3
+== TRAINED positions: typical distance to cube at grip 1.7 cm
+seed 10000: closed far from the cube (cube 7.4 cm away at grip)
+seed 10001: closed far from the cube (cube 10.4 cm away at grip)
+seed 10002: lifted the cube, not into the bin (cube 4.4 cm away at grip)
+seed 10003: went to the wrong object (cube 8.4 cm away at grip)
+seed 10004: went to the wrong object (cube 8.7 cm away at grip)
+seed 10005: at the cube, missed the grip (cube 4.4 cm away at grip)
+seed 10006: closed far from the cube (cube 6.4 cm away at grip)
+seed 10007: at the cube, missed the grip (cube 2.3 cm away at grip)
+seed 10008: went to the wrong object (cube 6.4 cm away at grip)
+seed 10009: at the cube, missed the grip (cube 3.4 cm away at grip)
+seed 10010: closed far from the cube (cube 10.0 cm away at grip)
+seed 10011: success (cube 0.8 cm away at grip)
+seed 10012: went to the wrong object (cube 10.6 cm away at grip)
+seed 10013: went to the wrong object (cube 5.3 cm away at grip)
+seed 10014: success (cube 1.8 cm away at grip)
+seed 10015: closed far from the cube (cube 11.1 cm away at grip)
+seed 10016: at the cube, missed the grip (cube 3.9 cm away at grip)
+seed 10017: at the cube, missed the grip (cube 3.7 cm away at grip)
+seed 10018: at the cube, missed the grip (cube 4.6 cm away at grip)
+seed 10019: at the cube, missed the grip (cube 4.6 cm away at grip)
+== NEW positions: at the cube, missed the grip: 7 | closed far from the cube: 5 | went to the wrong object: 5 | success: 2 | lifted the cube, not into the bin: 1
+== NEW positions: typical distance to cube at grip 5.0 cm

@@ -1,0 +1,7 @@
+# Install into the same environment as your Day 1 repo:
+#   pip install -e ../robot-demo-data-pipeline   (MuJoCo, LeRobot 0.7, Rerun, the Cell)
+#   pip install -r requirements-local.txt
+sagemaker>=2.200,<3
+boto3
+wandb
+imageio

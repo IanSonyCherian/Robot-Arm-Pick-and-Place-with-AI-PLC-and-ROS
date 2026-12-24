@@ -1,0 +1,65 @@
+/home/iansony/Projects/robot-cell-stack/.venv/lib/python3.12/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 5.5.4. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+wandb: [wandb.login()] Loaded credentials for https://api.wandb.ai from /home/iansony/.netrc.
+wandb: Currently logged in as: zlatanian3 (zlatanian3-hamburg-university-of-technology) to https://api.wandb.ai. Use `wandb login --relogin` to force relogin
+wandb: setting up run eval-act-50-20261222-161345
+wandb: Tracking run with wandb version 0.27.2
+wandb: Run data is saved locally in /home/iansony/Projects/robot-cell-stack/wandb/run-20261223_174530-eval-act-50-20261222-161345
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run eval-50demos
+wandb: ⭐️ View project at https://wandb.ai/zlatanian3-hamburg-university-of-technology/neura-gym-day2
+wandb: 🚀 View run at https://wandb.ai/zlatanian3-hamburg-university-of-technology/neura-gym-day2/runs/eval-act-50-20261222-161345
+WARNING:root:No accelerated backend detected. Using default cpu, this will be slow.
+WARNING:lerobot.configs.policies:Device 'cuda' is not available. Switching to 'cpu'.
+Loading weights from local directory
+act-50-20261222-161345 step 20000: 2% over 50 episodes | 15 s per episode | inference mean 2 ms, max 276 ms
+wandb: updating run metadata
+wandb: uploading output.log; uploading wandb-summary.json; uploading config.yaml
+wandb: uploading history steps 0-0, summary, console lines 3-3
+wandb: 
+wandb: Run history:
+wandb: success_rate ▁
+wandb:   train_step ▁
+wandb: 
+wandb: Run summary:
+wandb: best_success_rate 0.02
+wandb:      success_rate 0.02
+wandb:        train_step 20000
+wandb:         validated False
+wandb: 
+wandb: 🚀 View run eval-50demos at: https://wandb.ai/zlatanian3-hamburg-university-of-technology/neura-gym-day2/runs/eval-act-50-20261222-161345
+wandb: ⭐️ View project at: https://wandb.ai/zlatanian3-hamburg-university-of-technology/neura-gym-day2
+wandb: Synced 5 W&B file(s), 0 media file(s), 0 artifact file(s) and 0 other file(s)
+wandb: Find logs at: ./wandb/run-20261223_174530-eval-act-50-20261222-161345/logs
+wandb: setting up run eval-lora-50-20261222-195330
+wandb: Tracking run with wandb version 0.27.2
+wandb: Run data is saved locally in /home/iansony/Projects/robot-cell-stack/wandb/run-20261223_175750-eval-lora-50-20261222-195330
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run eval-50demos
+wandb: ⭐️ View project at https://wandb.ai/zlatanian3-hamburg-university-of-technology/neura-gym-day2
+wandb: 🚀 View run at https://wandb.ai/zlatanian3-hamburg-university-of-technology/neura-gym-day2/runs/eval-lora-50-20261222-195330
+WARNING:root:No accelerated backend detected. Using default cpu, this will be slow.
+WARNING:lerobot.configs.policies:Device 'cuda' is not available. Switching to 'cpu'.
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading  HuggingFaceTB/SmolVLM2-500M-Video-Instruct weights ...
+Loading weights:   0%|          | 0/489 [00:00<?, ?it/s]Loading weights:  57%|█████▋    | 281/489 [00:00<00:00, 2780.39it/s]Loading weights: 100%|██████████| 489/489 [00:00<00:00, 3569.88it/s]
+Reducing the number of VLM layers to 16 ...
+lora-50-20261222-195330 step 8000: 0% over 50 episodes | 136 s per episode | inference mean 203 ms, max 18295 ms
+wandb: updating run metadata
+wandb: uploading output.log; uploading config.yaml
+wandb: uploading history steps 0-0, summary, console lines 6-6
+wandb: 
+wandb: Run history:
+wandb: success_rate ▁
+wandb:   train_step ▁
+wandb: 
+wandb: Run summary:
+wandb: best_success_rate 0
+wandb:      success_rate 0
+wandb:        train_step 8000
+wandb:         validated False
+wandb: 
+wandb: 🚀 View run eval-50demos at: https://wandb.ai/zlatanian3-hamburg-university-of-technology/neura-gym-day2/runs/eval-lora-50-20261222-195330
+wandb: ⭐️ View project at: https://wandb.ai/zlatanian3-hamburg-university-of-technology/neura-gym-day2
+wandb: Synced 5 W&B file(s), 0 media file(s), 0 artifact file(s) and 0 other file(s)
+wandb: Find logs at: ./wandb/run-20261223_175750-eval-lora-50-20261222-195330/logs

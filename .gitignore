@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+ckpts/
+wandb/
+failures*/
+cell_run*/
+results_quick*/
+*.rrd
+.env
+plc/build/
+patch_d3.py

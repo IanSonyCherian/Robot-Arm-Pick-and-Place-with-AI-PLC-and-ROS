@@ -1,0 +1,36 @@
+{
+  "bucket": "iansagemaker2026",
+  "region": "eu-north-1",
+  "runs": [
+    {
+      "name": "act_50",
+      "n_demos": 50,
+      "job": "act-50-20261222-161345",
+      "ckpt_prefix": "checkpoints/act-50-20261222-161345/act_50/checkpoints"
+    },
+    {
+      "name": "lora_50",
+      "n_demos": 50,
+      "job": "lora-50-20261222-195330",
+      "ckpt_prefix": "checkpoints/lora-50-20261222-195330/lora_50/checkpoints"
+    },
+    {
+      "name": "act_71",
+      "n_demos": 71,
+      "job": "act-71-20261223-204518",
+      "ckpt_prefix": "checkpoints/act-71-20261223-204518/act_71/checkpoints"
+    },
+    {
+      "name": "act_407",
+      "n_demos": 407,
+      "job": "act-407-20261223-205851",
+      "ckpt_prefix": "checkpoints/act-407-20261223-205851/act_407/checkpoints"
+    },
+    {
+      "name": "lora_407",
+      "n_demos": 407,
+      "job": "lora-407-20261224-013038",
+      "ckpt_prefix": "checkpoints/lora-407-20261224-013038/lora_407/checkpoints"
+    }
+  ]
+}

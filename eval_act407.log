@@ -1,0 +1,33 @@
+/home/iansony/Projects/robot-cell-stack/.venv/lib/python3.12/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 5.5.4. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+wandb: [wandb.login()] Loaded credentials for https://api.wandb.ai from /home/iansony/.netrc.
+wandb: Currently logged in as: zlatanian3 (zlatanian3-hamburg-university-of-technology) to https://api.wandb.ai. Use `wandb login --relogin` to force relogin
+wandb: setting up run eval-act-407-20261223-205851
+wandb: Tracking run with wandb version 0.27.2
+wandb: Run data is saved locally in /home/iansony/Projects/robot-cell-stack/wandb/run-20261224_013301-eval-act-407-20261223-205851
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run eval-407demos
+wandb: ⭐️ View project at https://wandb.ai/zlatanian3-hamburg-university-of-technology/neura-gym-day2
+wandb: 🚀 View run at https://wandb.ai/zlatanian3-hamburg-university-of-technology/neura-gym-day2/runs/eval-act-407-20261223-205851
+WARNING:root:No accelerated backend detected. Using default cpu, this will be slow.
+WARNING:lerobot.configs.policies:Device 'cuda' is not available. Switching to 'cpu'.
+Loading weights from local directory
+act-407-20261223-205851 step 60000: 6% over 50 episodes | looks every 100 steps | 11 s per episode | inference mean 1 ms, max 171 ms
+wandb: updating run metadata
+wandb: uploading output.log; uploading wandb-summary.json; uploading config.yaml
+wandb: uploading wandb-summary.json; uploading config.yaml
+wandb: 
+wandb: Run history:
+wandb: success_rate ▁
+wandb:   train_step ▁
+wandb: 
+wandb: Run summary:
+wandb: best_success_rate 0.06
+wandb:      success_rate 0.06
+wandb:        train_step 60000
+wandb:         validated False
+wandb: 
+wandb: 🚀 View run eval-407demos at: https://wandb.ai/zlatanian3-hamburg-university-of-technology/neura-gym-day2/runs/eval-act-407-20261223-205851
+wandb: ⭐️ View project at: https://wandb.ai/zlatanian3-hamburg-university-of-technology/neura-gym-day2
+wandb: Synced 5 W&B file(s), 0 media file(s), 0 artifact file(s) and 0 other file(s)
+wandb: Find logs at: ./wandb/run-20261224_013301-eval-act-407-20261223-205851/logs

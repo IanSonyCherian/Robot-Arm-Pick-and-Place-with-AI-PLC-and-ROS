@@ -1,0 +1,2 @@
+# Installed by SageMaker inside the training container before train_entry.py runs.
+lerobot[smolvla,peft,training,dataset]==0.6.1
