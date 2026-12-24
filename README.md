@@ -33,7 +33,7 @@ The trained policies do not drive the ROS 2 arm yet.
 
 The control period is 50 ms. SmolVLA on a CPU is too slow for real time.
 
-AWS spend, 1-24 December, including an earlier project: $18.48.
+AWS spend: $18.48.
 
 ![SmolVLA (50 demos) succeeding at a TRAINED position](smolvla_pick.gif)
 
