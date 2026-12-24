@@ -27,25 +27,18 @@ More demos helped SmolVLA much more than ACT.
 
 ```mermaid
 flowchart TD
-  D["Recorded demonstrations<br>426 recorded, 407 passed the quality check"]
-  subgraph S["Training on AWS SageMaker"]
-    A["ACT<br>trained from scratch"]
-    L["SmolVLA + LoRA<br>pretrained model, fine-tuned"]
-  end
-  D --> A
-  D --> L
-  A --> TA["Test on 50 new positions<br>6 % success"]
-  L --> TL["Test on 50 new positions<br>16 % success"]
+  D["407 examples of the task"] --> S["Training on AWS"]
+  S --> A["ACT<br>works 6 % of the time"]
+  S --> L["SmolVLA + LoRA<br>works 16 % of the time"]
 ```
 
 ## How the cell is controlled
 
 ```mermaid
 flowchart LR
-  P["PLC<br>start and emergency stop"] -->|run or stop| R["ROS 2<br>safety check"]
-  R -->|move| M["Simulated arm"]
-  R -->|cycle done| P
-  P -->|Modbus TCP| O["OPC UA bridge<br>data for factory software"]
+  P["PLC<br>start and emergency stop"] --> R["ROS 2<br>moves or stops the arm"]
+  R --> M["Simulated arm"]
+  P --> O["OPC UA<br>shares the data"]
 ```
 
 Here the arm replays a recorded motion. Connecting the AI models to ROS 2 is the next step.
