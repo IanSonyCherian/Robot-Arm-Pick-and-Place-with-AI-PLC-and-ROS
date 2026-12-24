@@ -37,19 +37,11 @@ flowchart TD
 ```mermaid
 flowchart LR
   P["PLC<br>start and emergency stop"] --> R["ROS 2<br>moves or stops the arm"]
-  R --> M["Simulated arm"]
+  R --> M["Simulated arm<br>repeats a recorded movement,<br>not controlled by AI yet"]
   P --> O["OPC UA<br>shares the data"]
 ```
 
-Here the arm replays a recorded motion. Connecting the AI models to ROS 2 is the next step.
-
-| Part | Built with |
-|---|---|
-| PLC logic | OpenPLC v4, Structured Text (not safety-rated) |
-| Safety check | ROS 2 Jazzy in Docker |
-| Data bridge | OPC UA in Python (asyncua) |
-| Network analysis | Wireshark: Modbus TCP, OPC UA, EtherCAT |
-| Gripper firmware | ESP32, C++, tested separately in Wokwi |
+I also analysed the network traffic with Wireshark and wrote gripper code for an ESP32 microcontroller, tested on its own.
 
 ## Why it fails (ACT, 407 demos, 20 new positions)
 
