@@ -4,7 +4,7 @@
 
 ![Robot arm putting the cube in the bin](smolvla_pick.gif)
 
-*SmolVLA + LoRA (50 demos) at a position seen in training. New positions are much harder, see Results.*
+*SmolVLA + LoRA (50 demos) at a position seen in training.*
 
 I built a simulated robot cell where an arm has to put a cube in a bin. Two AI models learn the task from recorded demonstrations: ACT, and SmolVLA fine-tuned with LoRA. I trained both on AWS SageMaker. I also programmed the robot's controls and tested them in simulation. A PLC starts the arm and handles the emergency stop. ROS 2 stops the arm when the PLC says so. OPC UA shares the machine data with other software. The best model, SmolVLA + LoRA, succeeds in 16 % of 50 new positions.
 
