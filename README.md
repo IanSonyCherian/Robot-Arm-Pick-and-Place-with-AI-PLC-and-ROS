@@ -1,45 +1,65 @@
 # Robot Arm Pick and Place with AI, PLC and ROS
 
-A simulated pick-and-place cell: PLC logic, industrial protocols, ROS 2, gripper firmware and learned robot policies. Task: "put the cube in the bin".
+![Python](https://img.shields.io/badge/Python-3.12-3776AB) ![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C) ![LeRobot](https://img.shields.io/badge/LeRobot-0.6.1-FFD21E) ![LoRA](https://img.shields.io/badge/SmolVLA-LoRA-8A2BE2) ![MuJoCo](https://img.shields.io/badge/MuJoCo-sim-1F4E99) ![AWS](https://img.shields.io/badge/AWS-SageMaker-FF9900) ![ROS 2](https://img.shields.io/badge/ROS%202-Jazzy-22314E) ![PLC](https://img.shields.io/badge/PLC-OpenPLC-2E8B57)
+
+![Robot arm putting the cube in the bin](smolvla_pick.gif)
+
+*SmolVLA + LoRA (50 demos) at a position seen in training. New positions are much harder, see Results.*
+
+I built a simulated robot cell where an arm has to put a cube in a bin. Two AI models learn the task from recorded demonstrations: ACT, and SmolVLA fine-tuned with LoRA. I trained both on AWS SageMaker. I also built the factory side: a PLC with emergency stop, ROS 2 and OPC UA. The best model, SmolVLA + LoRA, succeeds in 16 % of 50 new positions. The target was 70 % and was not reached.
+
+## Results
+
+Each model was tested on the same 50 new cube positions in simulation.
+
+| Model | What was trained | Demos | Success | 95 % CI (Wilson) |
+|---|---|---|---|---|
+| **SmolVLA + LoRA** | 0.165 % of weights | 407 | **8/50 = 16 %** | 8-29 % |
+| SmolVLA + LoRA | 0.165 % of weights | 50 | 0/50 = 0 % | 0-7 % |
+| ACT | all weights | 407 | 3/50 = 6 % | 2-16 % |
+| ACT | all weights | 50 | 1/50 = 2 % | 0-11 % |
+
+More demos clearly helped SmolVLA. ACT's change is too small to tell apart from chance.
+
+**LoRA** trains small add-on weights (742,656 of 450.8 million) and freezes the rest. The saved add-on is only 2.8 MB.
+
+## How the robot learns
+
+```mermaid
+flowchart TD
+  D["Recorded demonstrations<br>426 recorded, 407 passed the quality check"]
+  subgraph S["Training on AWS SageMaker"]
+    A["ACT<br>trained from scratch"]
+    L["SmolVLA + LoRA<br>pretrained model, fine-tuned"]
+  end
+  D --> A
+  D --> L
+  A --> TA["Test on 50 new positions<br>6 % success"]
+  L --> TL["Test on 50 new positions<br>16 % success"]
+```
+
+## How the cell is controlled
 
 ```mermaid
 flowchart LR
-  PLC[OpenPLC: E-stop and sequence] <-->|enable / cycle done| ROS[ROS 2 interlock]
-  PLC <-->|Modbus TCP| OPC[OPC UA bridge]
-  ROS --> SIM[Simulated arm: replays a recorded motion]
-  ESP[ESP32 gripper in Wokwi, standalone]
-  DATA[Demos] --> TRAIN[SageMaker training] --> EVAL[50-try evaluation]
+  P["PLC<br>start and emergency stop"] -->|run or stop| R["ROS 2<br>safety check"]
+  R -->|move| M["Simulated arm"]
+  R -->|cycle done| P
+  P -->|Modbus TCP| O["OPC UA bridge<br>data for factory software"]
 ```
 
-The trained policies do not drive the ROS 2 arm yet.
+Here the arm replays a recorded motion. Connecting the AI models to ROS 2 is the next step.
 
-## Layers
-- **PLC:** OpenPLC v4, Structured Text, Modbus TCP. Not safety-rated.
-- **Network:** Modbus TCP, OPC UA and EtherCAT analysis in Wireshark.
-- **OPC UA:** Python bridge (asyncua).
-- **Gripper:** ESP32 firmware in C++, simulated in Wokwi.
-- **ROS 2:** Jazzy in Docker, stops the arm when the PLC disables it or cannot be read.
-- **Policies:** ACT and SmolVLA with LoRA, trained on AWS SageMaker.
+| Part | Built with |
+|---|---|
+| PLC logic | OpenPLC v4, Structured Text (not safety-rated) |
+| Safety check | ROS 2 Jazzy in Docker |
+| Data bridge | OPC UA in Python (asyncua) |
+| Network analysis | Wireshark: Modbus TCP, OPC UA, EtherCAT |
+| Gripper firmware | ESP32, C++, tested separately in Wokwi |
 
-## Results
-50 new randomised positions per model. Target: 70 %. **Not reached.**
+## Why it fails (ACT, 407 demos, 20 new positions)
 
-| Model | Demos | Trainable | Checkpoint | Success | Inference mean / max |
-|---|---|---|---|---|---|
-| ACT | 50 | 100 % | 197.1 MB | 2 % | 2 / 276 ms |
-| ACT | 407 | 100 % | 197.1 MB | 6 % | 1 / 171 ms |
-| SmolVLA+LoRA | 50 | 0.165 % | 2.8 MB (adapter) | 0 % | 203 / 18295 ms |
-| SmolVLA+LoRA | 407 | 0.165 % | 2.8 MB (adapter) | 16 % | 160 / 8709 ms |
-
-The control period is 50 ms. SmolVLA on a CPU is too slow for real time.
-
-AWS spend: $18.48.
-
-![SmolVLA (50 demos) succeeding at a TRAINED position](smolvla_pick.gif)
-
-*SmolVLA (50 demos) at a position seen in training. Not representative of new positions.*
-
-## Failure analysis (ACT, 407 demos, 20 new positions)
 | Result | Tries |
 |---|---|
 | Reached the cube, missed the grip | 7 |
@@ -48,16 +68,13 @@ AWS spend: $18.48.
 | Success | 2 |
 | Lifted the cube, missed the bin | 1 |
 
-Aiming is the main problem. Replanning every 10 steps instead of 100 (ACT, 50 demos) did not help.
+Aiming is the main problem.
 
-## What I learned
-- **Training:** more demos helped SmolVLA (0 to 16 %) far more than ACT (2 to 6 %).
-- **PLC:** short pulses can be missed completely.
-- **Network:** Modbus TCP is readable in plain text.
-- **OPC UA:** the polling interval dominates the delay (mean 360 ms at 500 ms, 137 ms at 50 ms).
-- **Gripper:** blocking delays disturb loop timing.
-- **ROS 2:** slow rendering (177 ms) broke the first pick; lockstep simulation fixed it.
-- **Evaluation:** success on trained positions says little about new ones.
+## Speed and cost
+
+A new action is due every 50 ms. SmolVLA on a laptop CPU takes 160 ms on average (worst 8.7 s), ACT 1 ms (worst 171 ms).
+
+AWS spend, 1-24 December, including an earlier project: $18.48.
 
 ## Links
 - Training: https://wandb.ai/zlatanian3/robot-cell-stack
