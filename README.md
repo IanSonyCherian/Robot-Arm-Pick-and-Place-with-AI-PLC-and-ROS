@@ -30,7 +30,7 @@ flowchart TD
   S --> L["SmolVLA + LoRA<br>works 16 % of the time"]
 ```
 
-## How the cell is controlled
+## How the arm is controlled
 
 ```mermaid
 flowchart LR
