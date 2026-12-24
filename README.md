@@ -6,7 +6,7 @@
 
 *SmolVLA + LoRA (50 demos) at a position seen in training. New positions are much harder, see Results.*
 
-I built a simulated robot cell where an arm has to put a cube in a bin. Two AI models learn the task from recorded demonstrations: ACT, and SmolVLA fine-tuned with LoRA. I trained both on AWS SageMaker. I also programmed the robot's controls and tested them in simulation. A PLC starts the arm and handles the emergency stop. ROS 2 stops the arm when the PLC says so. OPC UA shares the machine data with other software. The best model, SmolVLA + LoRA, succeeds in 16 % of 50 new positions. The target was 70 % and was not reached.
+I built a simulated robot cell where an arm has to put a cube in a bin. Two AI models learn the task from recorded demonstrations: ACT, and SmolVLA fine-tuned with LoRA. I trained both on AWS SageMaker. I also programmed the robot's controls and tested them in simulation. A PLC starts the arm and handles the emergency stop. ROS 2 stops the arm when the PLC says so. OPC UA shares the machine data with other software. The best model, SmolVLA + LoRA, succeeds in 16 % of 50 new positions.
 
 ## Results
 
