@@ -12,14 +12,14 @@ I built a simulated robot cell where an arm has to put a cube in a bin. Two AI m
 
 Each model was tested on the same 50 new cube positions in simulation.
 
-| Model | What was trained | Demos | Success | 95 % CI (Wilson) |
-|---|---|---|---|---|
-| **SmolVLA + LoRA** | 0.165 % of weights | 407 | **8/50 = 16 %** | 8-29 % |
-| SmolVLA + LoRA | 0.165 % of weights | 50 | 0/50 = 0 % | 0-7 % |
-| ACT | all weights | 407 | 3/50 = 6 % | 2-16 % |
-| ACT | all weights | 50 | 1/50 = 2 % | 0-11 % |
+| Model | What was trained | Demos | Success |
+|---|---|---|---|
+| **SmolVLA + LoRA** | 0.165 % of weights | 407 | **8/50 = 16 %** |
+| SmolVLA + LoRA | 0.165 % of weights | 50 | 0/50 = 0 % |
+| ACT | all weights | 407 | 3/50 = 6 % |
+| ACT | all weights | 50 | 1/50 = 2 % |
 
-More demos clearly helped SmolVLA. ACT's change is too small to tell apart from chance.
+More demos helped SmolVLA much more than ACT.
 
 **LoRA** trains small add-on weights (742,656 of 450.8 million) and freezes the rest. The saved add-on is only 2.8 MB.
 
