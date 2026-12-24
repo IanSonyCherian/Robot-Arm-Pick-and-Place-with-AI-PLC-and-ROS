@@ -58,7 +58,7 @@ Total AWS spend in December: $18.48.
 
 ## Limitations
 
-- **Speed:** on a laptop CPU, SmolVLA needs 160 ms per action on average (worst 8.7 s). A new one is due every 50 ms.
+- **Speed:** SmolVLA is too slow to control a real robot on my laptop, which runs it without a graphics card. It sometimes pauses almost 9 seconds before moving.
 - **Scope:** one robot arm and one object to move (a cube), to keep the complexity manageable.
 - **Simulation only:** nothing was tested on real hardware.
 
