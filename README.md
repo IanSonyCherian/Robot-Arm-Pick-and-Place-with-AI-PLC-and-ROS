@@ -19,9 +19,7 @@ Each model was tested on the same 50 new cube positions in simulation.
 | ACT | all weights | 407 | 3/50 = 6 % |
 | ACT | all weights | 50 | 1/50 = 2 % |
 
-More demos helped SmolVLA much more than ACT.
 
-**LoRA** trains small add-on weights (742,656 of 450.8 million) and freezes the rest. The saved add-on is only 2.8 MB.
 
 ## How the robot learns
 
@@ -41,7 +39,6 @@ flowchart LR
   P --> O["OPC UA<br>shares the data"]
 ```
 
-I also analysed the network traffic with Wireshark and wrote gripper code for an ESP32 microcontroller, tested on its own.
 
 ## Why it fails (ACT, 407 demos, 20 new positions)
 
@@ -53,13 +50,17 @@ I also analysed the network traffic with Wireshark and wrote gripper code for an
 | Success | 2 |
 | Lifted the cube, missed the bin | 1 |
 
-Aiming is the main problem.
 
-## Speed and cost
+## Cost
 
-A new action is due every 50 ms. SmolVLA on a laptop CPU takes 160 ms on average (worst 8.7 s), ACT 1 ms (worst 171 ms).
 
-AWS spend, 1-24 December, including an earlier project: $18.48.
+Total AWS spend in December: $18.48.
+
+## Limitations
+
+- **Speed:** on a laptop CPU, SmolVLA needs 160 ms per action on average (worst 8.7 s). A new one is due every 50 ms.
+- **Scope:** one robot arm and one object to move (a cube), to keep the complexity manageable.
+- **Simulation only:** nothing was tested on real hardware.
 
 ## Links
 - Training: https://wandb.ai/zlatanian3/robot-cell-stack
