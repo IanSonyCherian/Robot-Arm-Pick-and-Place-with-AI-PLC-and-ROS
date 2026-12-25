@@ -41,7 +41,7 @@ print("\t".join(cols))
 for r in rows:
     print("\t".join(str(x) for x in r))
 
-wb = wandb.init(project="neura-gym-day2", name="summary", job_type="report")
+wb = wandb.init(project="robot-cell-eval", name="summary", job_type="report")
 wb.log({"gym_metrics": wandb.Table(columns=cols, data=rows)})
 wb.finish()
 Path("results/summary.json").write_text(json.dumps([dict(zip(cols, r)) for r in rows], indent=2))

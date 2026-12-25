@@ -64,5 +64,4 @@ Total AWS spend in December: $18.48.
 
 ## Links
 - Training: https://wandb.ai/zlatanian3/robot-cell-stack
-- Evaluation: https://wandb.ai/zlatanian3/neura-gym-day2
 - Notes: [ROS 2](docs/ros2.md), [gripper](docs/gripper.md), [OPC UA](docs/opcua.md), [protocols](docs/protocol_comparison.md)

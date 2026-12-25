@@ -132,7 +132,7 @@ for run in cfg["runs"]:
     if not todo:
         print(f"{job}: all {len(ckpts)} checkpoints already evaluated")
         continue
-    wb = wandb.init(mode="disabled" if quick else "online", project="neura-gym-day2", name=f"eval-{n}demos", job_type="eval", id=f"eval-{job}{suffix}",
+    wb = wandb.init(mode="disabled" if quick else "online", project="robot-cell-eval", name=f"eval-{n}demos", job_type="eval", id=f"eval-{job}{suffix}",
                     resume="allow", config={"n_demos": n, "job": job, "episodes": a.episodes, "threshold": a.threshold})
     for step, (path, saved_at) in todo.items():
         t_start = time.time()
